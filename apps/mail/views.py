@@ -1177,7 +1177,7 @@ def filter_save(request: HttpRequest) -> HttpResponse:
     name = str(post_dict.get("name") or "").strip()
 
     if not name:
-        return HttpResponse(_("Filter name is required."), status=422)
+        return HttpResponse(_("Filter name is required."))
 
     active = post_dict.get("active") in {"on", "true", "1"}
     stop = post_dict.get("stop") in {"on", "true", "1"}
@@ -1333,6 +1333,4 @@ def vacation_save(request: HttpRequest) -> HttpResponse:
         "status_message": status_message,
         "error_message": error_message,
     }
-    is_htmx = request.META.get("HTTP_HX_REQUEST") == "true"
-    status = 422 if error_message and not is_htmx else 200
-    return render(request, "mail/_vacation_panel.html", context, status=status)
+    return render(request, "mail/_vacation_panel.html", context)
