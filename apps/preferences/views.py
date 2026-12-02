@@ -94,7 +94,7 @@ def index(request: HttpRequest) -> HttpResponse:
             form,
             preference,
             htmx=_is_htmx(request),
-            status=200 if _is_htmx(request) else 422,
+            status=200,
         )
 
     form = MailPreferenceForm(instance=preference)
@@ -211,7 +211,7 @@ def password_change_view(request: HttpRequest) -> HttpResponse:
         "account_label": preference.account_label,
         "active_section": "password",
     }
-    status = 200 if (saved or _is_htmx(request)) else 422
+    status = 200
     template = "preferences/_password_form.html" if _is_htmx(request) else "preferences/index.html"
     return render(request, template, context, status=status)
 
@@ -289,7 +289,7 @@ def signature_save(request: HttpRequest) -> HttpResponse:
             request,
             "preferences/_signature_modal.html",
             {"form": form, "signature": instance, "is_edit": instance is not None},
-            status=422 if not _is_htmx(request) else 200,
+            status=200,
         )
 
     sig = form.save(commit=False)

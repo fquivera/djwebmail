@@ -218,7 +218,7 @@ def test_settings_invalid_htmx_save_returns_200_with_errors(
     assert preference.page_size == 50
 
 
-def test_settings_invalid_non_htmx_save_returns_422(
+def test_settings_invalid_non_htmx_save_returns_200(
     logged_in_client: Client,
     preference: MailPreference,
 ) -> None:
@@ -227,7 +227,7 @@ def test_settings_invalid_non_htmx_save_returns_422(
         valid_data(page_size="0"),
     )
 
-    assert response.status_code == 422
+    assert response.status_code == 200
     assert b"Page size must be between" in response.content
 
 
