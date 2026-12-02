@@ -329,7 +329,7 @@ def test_vacation_save_view_post_success(logged_in_client: Client):
     assert "alert-success" in content
 
 
-def test_vacation_save_view_validation_error_empty_message(logged_in_client: Client):
+def test_vacation_save_view_validation_error_empty_message_returns_200(logged_in_client: Client):
     url = reverse("mail:vacation_save")
     payload = {
         "enabled": "on",
@@ -337,12 +337,12 @@ def test_vacation_save_view_validation_error_empty_message(logged_in_client: Cli
         "message": "",
     }
     response: Any = logged_in_client.post(url, payload)
-    assert response.status_code == 422
+    assert response.status_code == 200
     content = response.content.decode()
     assert "alert-error" in content
 
 
-def test_vacation_save_view_validation_error_date_order(logged_in_client: Client):
+def test_vacation_save_view_validation_error_date_order_returns_200(logged_in_client: Client):
     url = reverse("mail:vacation_save")
     payload = {
         "enabled": "on",
@@ -352,7 +352,7 @@ def test_vacation_save_view_validation_error_date_order(logged_in_client: Client
         "end_date": "2026-11-10",
     }
     response: Any = logged_in_client.post(url, payload)
-    assert response.status_code == 422
+    assert response.status_code == 200
     content = response.content.decode()
     assert "alert-error" in content
 

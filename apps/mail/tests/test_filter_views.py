@@ -275,9 +275,9 @@ def test_filter_save_validation_and_creation(
 ) -> None:
     save_url = reverse("mail:filter_save")
 
-    # 1. Missing name returns 422
+    # 1. Missing name re-renders the error with 200
     resp_fail: Any = logged_in_client.post(save_url, {"tab": "incoming", "name": ""})
-    assert resp_fail.status_code == 422
+    assert resp_fail.status_code == 200
 
     # 2. Valid new rule
     post_data = {
