@@ -6,11 +6,10 @@ Do not open new protocol areas without a new phase document.
 
 ## Open technical debt
 
-- **HTMX form errors return 422 instead of 200.** Policy (see `AGENTS.md` §7):
-  200 with the re-rendered partial. Views still using 422: `apps/compose/views.py`,
-  `apps/mailadmin/views.py`, `apps/mail/views.py`, `apps/preferences/views.py`,
-  `apps/contacts/views.py`. Their tests assert 422 in `apps/*/tests/`. Migrate
-  each app in its own PR, updating the tests in the same PR.
+- **Compose delivery failure returns 422.** `apps/compose/views.py`
+  `compose_send` maps `SmtpSendError` (SMTP rejected a valid message) to 422. It is
+  not form validation, so the 200 policy in `AGENTS.md` §7 does not apply. Decide
+  the status (for example 502) in a dedicated PR that also updates the tests.
 
 ## Foundations
 
