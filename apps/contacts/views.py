@@ -94,7 +94,6 @@ def save(request: HttpRequest, contact_id: int | None = None) -> HttpResponse:
             "form": form,
             "editing_contact": instance,
         },
-        status=422,
     )
 
 
