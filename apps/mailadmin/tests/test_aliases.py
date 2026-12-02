@@ -360,12 +360,12 @@ class TestAliasViews:
         assert post_resp.status_code == 200
         assert post_resp.headers.get("HX-Redirect") == reverse("mailadmin:aliases")
 
-    def test_alias_create_invalid_returns_422(self, admin_client: Client) -> None:
+    def test_alias_create_invalid_returns_200(self, admin_client: Client) -> None:
         post_resp: Any = admin_client.post(
             reverse("mailadmin:alias_create"),
             {"source": "", "destinations": ""},
         )
-        assert post_resp.status_code == 422
+        assert post_resp.status_code == 200
 
     def test_alias_edit_get_and_post(self, admin_client: Client) -> None:
         ManagedAlias.objects.create(

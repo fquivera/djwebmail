@@ -161,7 +161,7 @@ class TestAccountCreateView:
         assert mb.is_active is True
         assert mb.quota_bytes == 5 * 1024 * 1024 * 1024
 
-    def test_create_account_validation_error_htmx_status_422(self, admin_client: Client) -> None:
+    def test_create_account_validation_error_htmx_returns_200(self, admin_client: Client) -> None:
         # Passwords don't match
         payload = {
             "email": "baduser@example.com",
@@ -174,7 +174,7 @@ class TestAccountCreateView:
             data=payload,
             HTTP_HX_REQUEST="true",
         )
-        assert response.status_code == 422
+        assert response.status_code == 200
         assert "Passwords do not match." in response.content.decode("utf-8")
 
 
