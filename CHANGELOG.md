@@ -1,3 +1,15 @@
+## v1.1.0 (2026-12-02)
+
+### Build
+
+- **deps**: bump the python-dependencies group with 6 updates (django 5.2.19, nh3 0.3.8, imapclient 4.3.0, redis 8.2.0, ruff 0.17.6, commitizen 4.20.1) (#81)
+- **deps**: bump the python-dependencies group with 3 updates (#75)
+
+### CI
+
+- **ci**: bump astral-sh/setup-uv from 10.3.2 to 10.3.3 (#77)
+- **ci**: configure dependabot to target develop branch (#76)
+
 ## v1.0.0 (2026-10-30)
 
 ### Feat
