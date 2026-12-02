@@ -1,55 +1,74 @@
 # Project Skills
 
-Agent skills for DjWebmail. Each directory contains one `SKILL.md`; optional
-`references/` files hold detail that is loaded only when needed.
+Agent skills for DjWebmail (Django + HTMX + Alpine.js + Tailwind CSS 4 + DaisyUI 5).
+Each directory contains one `SKILL.md`; optional `references/` files hold detail
+that loads only when needed.
+
+Two locations:
+
+- `.agents/skills/` — auto-discovered. Their descriptions are listed every turn, so
+  keep them short. Six skills: five core and one UI.
+- `.agents/skills-ondemand/` — not auto-discovered, zero token cost until read.
+  Open the `SKILL.md` by path only when the task needs it.
 
 ## Conventions
 
-1. **Directory name = `name` in frontmatter.** No version suffixes; put version
-   data under `metadata:`.
-2. **Frontmatter** must be valid YAML delimited by `---` with `name` and
-   `description`. The description states *when* to use the skill and fits in one
-   paragraph (<= 1024 chars).
-3. **SKILL.md <= 500 lines.** Move depth to `references/` and link it from the
-   body. Long reference files get a short table of contents.
-4. **No placeholders.** No "create the following files" instructions, bracketed
-   filler text, or scaffolds. Files referenced from a skill must exist.
-5. **Write in English**, imperative voice, project-standard commands (`uv run ...`).
-6. **One owner per topic.** Other skills reference the owner instead of
-   restating it. Keep the `## Integration with Other Skills` section at the end.
-7. **No unrelated stacks.** This is a Django + HTMX + Alpine project; do not add
-   framework references for other languages.
+1. **Directory name = `name` in frontmatter.** No version suffixes; put version data
+   under `metadata:`.
+2. **Frontmatter** is valid YAML between `---` lines with `name` and `description`.
+   The description says *what* and *when*, in at most two lines (about 300 characters).
+3. **SKILL.md stays lean** (target under 200 lines). Move examples, tables, and long
+   checklists to `references/` and link them from the body.
+4. **No placeholders.** Every file a skill references must exist.
+5. **Write in English**, imperative voice, project commands (`uv run ...`).
+6. **One owner per topic.** Other skills link to the owner instead of restating it.
+   `AGENTS.md` states non-negotiable rules once and links here for detail.
+7. **No unrelated stacks.** No DRF, Celery, React, npm build pipeline, or other
+   frameworks. Other stacks are disabled for this project in `opencode.json`.
+8. **Every convention change updates the owning skill in the same PR.**
 
-## Topic ownership
+## Active skills (`.agents/skills/`)
 
-| Topic | Owner |
+### Core
+
+| Skill | Owns |
 |---|---|
-| Model design, QuerySets, model vs service boundary | `django-models` |
-| Project layout, services/selectors, DRF, caching, signals, middleware | `django-patterns` |
-| Settings split, Docker, requirements, production checklist | `django-infrastructure` |
-| Broad Django reference (ORM, DRF, security, deploy, tests) | `django-expert` |
-| Forms and validation | `django-forms` |
-| Template inheritance, partials, tags | `django-templates` |
-| HTMX interaction model, Alpine.js | `htmx-alpine` |
-| Django-specific HTMX conventions (CSRF, `HX-Request`, 422) | `htmx-patterns` |
-| pytest, factories, TDD | `pytest-django-patterns` |
-| Background tasks | `celery-patterns` |
-| Management-command introspection | `django-extensions` |
-| Lint/type/test audit | `code-quality` |
-| Root-cause debugging method | `systematic-debugging` |
-| Branching, releases, hotfixes | `gitflow` |
-| Commit message format | `conventional-commits` |
-| CI/CD workflows and repository config | `github-actions` |
-| User-facing text, translations, locales | `i18n` |
-| Settings, environment variables, preferences, anti-hardcoding | `configuration` |
+| `django-architecture` | layout, layering, where code goes, settings and env, anti-hardcoding, caching and middleware rules |
+| `django-models-migrations` | model/service boundary (canonical), models, QuerySets, query performance, migrations |
+| `django-views-forms-security` | thin views, forms and formsets, HTMX status and response contract, RBAC/IDOR, security checklist |
+| `django-testing-quality` | pytest-django TDD, factories, what to test, functional tests, quality gate |
+| `git-workflow` | GitFlow branches and releases, Conventional Commits, PR titles |
 
-Load order for a new feature:
+### Frontend (UI)
 
-1. `django-patterns` (where the code goes)
-2. `django-models` + `django-forms` (domain + input)
-3. `django-templates` + `htmx-patterns` + `htmx-alpine` (UI)
-4. `i18n` (any user-facing text) + `configuration` (any new setting or literal)
-5. `pytest-django-patterns` (tests)
-6. `django-infrastructure` (only when touching deploy plumbing)
-7. `gitflow` + `conventional-commits` before opening the PR
-8. `github-actions` when a CI check fails or a workflow changes
+| Skill | Owns |
+|---|---|
+| `django-hypermedia-ui` | templates and partials, HTMX client rules, Alpine under strict CSP, Tailwind 4 and DaisyUI 5, icons, accessibility |
+
+References: `django-architecture/references/configuration.md` (environment
+variables table), `django-views-forms-security/references/htmx-responses.md`,
+`django-hypermedia-ui/references/htmx-alpine-rules.md`,
+`django-models-migrations/references/orm-and-migrations.md`,
+`git-workflow/references/{release-flow,commit-examples}.md`.
+
+## On-demand skills (`.agents/skills-ondemand/`)
+
+Read the `SKILL.md` by path only when the task matches.
+
+| Path | Load when |
+|---|---|
+| `django-infrastructure/SKILL.md` | Dockerfiles, Compose, Gunicorn, Tailwind standalone build, CSP headers |
+| `github-actions/SKILL.md` | editing workflows, debugging a failed required check, release workflow |
+| `i18n/SKILL.md` | new translatable text, catalogs (`.po`/`.mo`), locale formatting |
+| `huey-patterns/SKILL.md` | background or periodic work (Huey is not installed yet) |
+| `systematic-debugging/SKILL.md` | unclear root cause, intermittent or performance bugs |
+| `django-extensions/SKILL.md` | introspection with `show_urls`, `shell_plus`, `list_model_info` |
+
+## Feature load order
+
+1. `django-architecture` (where the code goes; settings if a value is new)
+2. `django-models-migrations` and `django-views-forms-security`
+3. `django-hypermedia-ui` (only when editing templates, partials, Alpine, or styles)
+4. `django-testing-quality` (tests first, then the quality gate)
+5. `i18n` (on demand) when adding user-facing text
+6. `git-workflow` before committing or opening the PR
