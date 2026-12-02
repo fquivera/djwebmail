@@ -174,7 +174,7 @@ def compose_send(request: HttpRequest) -> HttpResponse:
     session_key = _session_key(request)
     form = ComposeForm(request.POST)
     if not form.is_valid():
-        return _render_compose(request, session_key, form, status=422)
+        return _render_compose(request, session_key, form)
 
     account = getattr(request, "mail_account", None)
     if account is None:

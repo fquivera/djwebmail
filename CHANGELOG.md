@@ -1,3 +1,17 @@
+## v1.0.2 (2026-12-02)
+
+### Fix
+
+- **mailadmin**: return 200 for invalid admin forms (#92)
+- **mail**: return 200 for invalid filter and vacation forms (#91)
+- **compose**: re-render invalid compose form with 200 (#90)
+- **preferences**: re-render invalid settings forms with 200 (#89)
+- **contacts**: re-render invalid contact form with 200 (#88)
+
+### Refactor
+
+- **skills**: consolidate project skills into core and UI layers (#87)
+
 ## v1.0.1 (2026-12-02)
 
 ### Build

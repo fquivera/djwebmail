@@ -78,7 +78,7 @@ def test_create_edit_and_delete_contact(logged_in_client: Any, account: MailAcco
     assert contact.full_name == "Ada Lovelace"
     assert contact.jcard[0] == "vcard"
 
-    # Duplicate email for the same account returns 422
+    # Duplicate email for the same account re-renders the form with 200
     dup_response = logged_in_client.post(
         reverse("contacts:create"),
         {
@@ -86,7 +86,7 @@ def test_create_edit_and_delete_contact(logged_in_client: Any, account: MailAcco
             "primary_email": "ADA@example.org",
         },
     )
-    assert dup_response.status_code == 422
+    assert dup_response.status_code == 200
 
     # Update existing contact
     update_response = logged_in_client.post(

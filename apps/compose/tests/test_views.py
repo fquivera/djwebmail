@@ -149,10 +149,10 @@ def test_compose_send_requires_login(client: Client) -> None:
     assert response.status_code == 302
 
 
-def test_compose_send_invalid_form_returns_422(logged_in_client: Client) -> None:
+def test_compose_send_invalid_form_returns_200(logged_in_client: Client) -> None:
     response: Any = logged_in_client.post(reverse("compose:send"), {"to": ""})
 
-    assert response.status_code == 422
+    assert response.status_code == 200
     assert b"Enter at least one recipient." in response.content
 
 
@@ -443,7 +443,7 @@ def test_compose_invalid_send_keeps_attachments(
         {"to": "", "cc": "", "subject": "Hello", "body": "Body text"},
     )
 
-    assert response.status_code == 422
+    assert response.status_code == 200
     assert b"report.txt" in response.content
     assert len(list_attachments(session_key(logged_in_client))) == 1
 

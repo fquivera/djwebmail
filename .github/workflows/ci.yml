@@ -194,7 +194,7 @@ jobs:
           echo "PR: ${head} -> ${base}"
 
           fail() {
-            echo "::error::Invalid branch flow: ${head} -> ${base}. See .agents/skills/gitflow."
+            echo "::error::Invalid branch flow: ${head} -> ${base}. See .agents/skills/git-workflow."
             exit 1
           }
 
