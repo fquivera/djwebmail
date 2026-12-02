@@ -243,6 +243,6 @@ def test_branding_view_post_conflict_file_and_url(admin_client: Client) -> None:
         data,
         HTTP_HX_REQUEST="true",
     )
-    assert response.status_code == 422
+    assert response.status_code == 200
     content = response.content.decode("utf-8")
     assert "not both" in content or "no ambos" in content

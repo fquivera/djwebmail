@@ -87,7 +87,7 @@ class CorporateIdentityView(MailAdminRequiredMixin, FormView):
                     "identity": form.instance,
                     "saved": saved,
                 },
-                status=200 if saved else 422,
+                status=200,
             )
             if saved:
                 response["HX-Trigger"] = "brandingUpdated"
@@ -108,7 +108,6 @@ class CorporateIdentityView(MailAdminRequiredMixin, FormView):
                     "identity": form.instance,
                     "saved": False,
                 },
-                status=422,
             )
         return cast(HttpResponse, super().form_invalid(form))
 
@@ -207,7 +206,7 @@ class AccountCreateView(MailAdminRequiredMixin, FormView):
 
     def form_invalid(self, form: MailboxCreateForm) -> HttpResponse:
         context = self.get_context_data(form=form)
-        return self.render_to_response(context, status=422)
+        return self.render_to_response(context)
 
 
 class AccountEditView(MailAdminRequiredMixin, FormView):
@@ -285,7 +284,7 @@ class AccountEditView(MailAdminRequiredMixin, FormView):
 
     def form_invalid(self, form: MailboxEditForm) -> HttpResponse:
         context = self.get_context_data(form=form)
-        return self.render_to_response(context, status=422)
+        return self.render_to_response(context)
 
 
 class AccountToggleStatusView(MailAdminRequiredMixin, View):
@@ -477,7 +476,7 @@ class AliasCreateView(MailAdminRequiredMixin, FormView):
 
     def form_invalid(self, form: AliasCreateForm) -> HttpResponse:
         context = self.get_context_data(form=form)
-        return self.render_to_response(context, status=422)
+        return self.render_to_response(context)
 
 
 class AliasEditView(MailAdminRequiredMixin, FormView):
@@ -546,7 +545,7 @@ class AliasEditView(MailAdminRequiredMixin, FormView):
 
     def form_invalid(self, form: AliasEditForm) -> HttpResponse:
         context = self.get_context_data(form=form)
-        return self.render_to_response(context, status=422)
+        return self.render_to_response(context)
 
 
 class AliasToggleStatusView(MailAdminRequiredMixin, View):
