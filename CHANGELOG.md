@@ -1,3 +1,14 @@
+## v1.0.4 (2026-12-15)
+
+### Fix
+
+- **mail**: constrain search scope select width in list header (#106)
+- disable gunicorn control socket in containers (#104)
+
+### Build
+
+- **deps**: bump uv docker image from 0.8 to 0.13 (#105)
+
 ## v1.0.3 (2026-12-15)
 
 ### Build
