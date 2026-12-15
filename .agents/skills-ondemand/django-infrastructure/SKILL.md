@@ -23,6 +23,9 @@ compose.staging.yml production image + config.settings.staging + GreenMail
   installs from `uv.lock`.
 - Multi-stage build: build wheels in a builder stage, copy only runtime
   artifacts into the final stage, run as a non-root user, start with Gunicorn.
+- Pass `--no-control-socket` to Gunicorn (25.1+) when running as a non-root
+  system user without a writable `HOME` to avoid control-socket permission
+  errors.
 - Never `runserver` in production.
 - Pin disposable service images (for example `greenmail/standalone:<tag>`) and add
   healthchecks so the application does not race its dependencies.
@@ -37,7 +40,7 @@ FROM python:3.12-slim AS production
 # copy only runtime artifacts
 RUN addgroup --system django && adduser --system --ingroup django django
 USER django
-CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000"]
+CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--no-control-socket"]
 ```
 
 Check `Dockerfile` and `compose.yml` for the authoritative current values; this

@@ -1,6 +1,6 @@
 [project]
 name = "djwebmail"
-version = "1.0.3"
+version = "1.0.4"
 description = "A modern, HTMX-driven webmail client built with Django."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -31,7 +31,7 @@ dev = [
     "ruff>=0.6",
 ]
 production = [
-    "gunicorn>=23.0",
+    "gunicorn>=25.1",
     "whitenoise>=6.7",
 ]
 
@@ -64,7 +64,7 @@ exclude = ["**/migrations", ".venv", "node_modules"]
 
 [tool.commitizen]
 name = "cz_conventional_commits"
-version = "1.0.3"
+version = "1.0.4"
 tag_format = "v$version"
 version_files = ["pyproject.toml:^version"]
 update_changelog_on_bump = true
