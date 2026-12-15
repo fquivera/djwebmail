@@ -117,6 +117,14 @@ def test_scope_choices_are_translated_in_spanish() -> None:
     assert "Todas las carpetas" in rendered
 
 
+def test_scope_select_constrains_width_for_flex_search_row() -> None:
+    form = MailSearchForm(initial={"folder": "INBOX"})
+    rendered = str(form["scope"])
+
+    for token in ("w-auto", "max-w-28", "lg:max-w-36", "shrink-0"):
+        assert token in rendered
+
+
 def test_search_filters_translate_to_imap_criteria() -> None:
     filters = SearchFilters(
         folder="INBOX",

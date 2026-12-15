@@ -56,7 +56,7 @@ class MailSearchForm(forms.Form):
         ),
         widget=forms.Select(
             attrs={
-                "class": "select select-bordered select-sm",
+                "class": "select select-bordered select-sm w-auto max-w-28 lg:max-w-36 shrink-0",
                 "aria-label": _("Search scope"),
             }
         ),
