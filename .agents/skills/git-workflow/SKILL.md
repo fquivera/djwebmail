@@ -23,8 +23,9 @@ Commits. Release and hotfix commands and GitHub protection settings:
 
 - `main` and `develop` are protected. No direct pushes.
 - Feature and maintenance branches start from `develop` and PR into `develop`.
-- `release/*` and `hotfix/*` start from `main` and PR into `main`, then
-  back-merge into `develop`.
+- `release/*` starts from `develop`, because the released content lives there,
+  and PRs into `main`. `hotfix/*` starts from `main` and PRs into `main`.
+  Both are back-merged into `develop` afterwards.
 - Naming: lowercase kebab-case, ASCII, no spaces, issue number when one exists
   (`feature/42-imap-folder-tree`). Never reuse a branch name after merge. Delete
   the branch after merge.

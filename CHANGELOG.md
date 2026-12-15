@@ -1,3 +1,15 @@
+## v1.0.3 (2026-12-15)
+
+### Build
+
+- **deps**: bump django from 5.2.19 to 5.2.20 (security release addressing 7 CVEs) and ruff from 0.17.6 to 0.17.7 (#101)
+- **deps**: bump cryptography from 50.0.2 to 51.0.1 (OpenSSL 4.1.1 wheels, Fernet fixes) (#100)
+- **deps**: bump gunicorn from 26.2.0 to 27.0.1 (strict HTTP/1.1 RFC 9110/9112 compliance, gthread graceful keep-alive drain) (#99)
+
+### CI
+
+- **ci**: bump astral-sh/setup-uv from 10.4.0 to 10.4.2 (#97)
+
 ## v1.0.2 (2026-12-02)
 
 ### Fix

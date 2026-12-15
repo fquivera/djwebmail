@@ -8,26 +8,34 @@ Versioning is Semantic Versioning, driven by Commitizen (`cz bump`) from
 Conventional Commits.
 
 ```bash
-# 1. Cut the release branch from main
-git switch main && git pull --ff-only origin main
+# 1. Cut the release branch from develop (it holds the released content)
+git switch develop && git pull --ff-only origin develop
 git switch -c release/0.2.0
 
-# 2. Bump version and changelog on the release branch
-uv run cz bump --changelog        # updates version, CHANGELOG.md, creates the tag locally
+# 2. Pick the bump from Conventional Commits since the last tag, then apply files only
+uv run cz bump --dry-run --changelog --yes   # shows increment and changelog
+uv run cz bump --changelog --yes --files-only
+uv lock                                      # cz does not update the root version in uv.lock
+git add CHANGELOG.md pyproject.toml uv.lock
+git commit -m "chore(release): prepare v0.2.0"
 git push -u origin release/0.2.0
 
 # 3. PR release/0.2.0 -> main; wait for CI; merge with a merge commit
 gh pr create --base main --fill
+gh pr merge <number> --merge --delete-branch
 
-# 4. Tag the merge commit on main if cz bump did not create it there
+# 4. Tag the merge commit on main (triggers .github/workflows/release.yml)
 git switch main && git pull --ff-only origin main
 git tag -a v0.2.0 -m "v0.2.0"
-git push origin v0.2.0            # triggers .github/workflows/release.yml
+git push origin v0.2.0
 
-# 5. Back-merge main into develop
+# 5. Back-merge main into develop through a PR (develop is protected)
 git switch develop && git pull --ff-only origin develop
-git merge --no-ff main
-git push origin develop
+git switch -c chore/back-merge-v0.2.0
+git merge --no-ff origin/main -m "chore(release): back-merge v0.2.0 into develop"
+git push -u origin chore/back-merge-v0.2.0
+gh pr create --base develop --fill
+gh pr merge <number> --merge --delete-branch
 ```
 
 A pushed tag `v*.*.*` runs `release.yml`: tests, Docker image to GHCR, and a
