@@ -184,7 +184,7 @@ services:
     command:
       - sh
       - -c
-      - python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 60
+      - python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 60 --no-control-socket
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -397,7 +397,8 @@ ExecStart=/opt/djwebmail/.venv/bin/gunicorn config.wsgi:application \
     --threads 2 \
     --timeout 60 \
     --access-logfile - \
-    --error-logfile -
+    --error-logfile - \
+    --no-control-socket
 Restart=always
 RestartSec=5
 
