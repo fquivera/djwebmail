@@ -21,7 +21,7 @@
     </div>
     <label class="sr-only" for="{{ search_form.scope.id_for_label }}">{{ search_form.scope.label }}</label>
     {{ search_form.scope }}
-    <button class="btn btn-ghost btn-sm px-2" type="submit" title="{% translate 'Search' %}">
+    <button class="btn btn-ghost btn-sm px-2 shrink-0" type="submit" title="{% translate 'Search' %}">
       <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="11" cy="11" r="8"/>
         <line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -29,7 +29,7 @@
       <span class="sr-only">{% translate "Search" %}</span>
     </button>
     <a
-      class="btn btn-ghost btn-sm px-2 text-base-content/60 hover:text-base-content"
+      class="btn btn-ghost btn-sm px-2 shrink-0 text-base-content/60 hover:text-base-content"
       href="{% url 'mail:folder' folder_name %}"
       hx-get="{% url 'mail:folder' folder_name %}"
       hx-target="#message-list"
