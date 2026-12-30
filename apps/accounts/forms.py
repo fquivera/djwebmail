@@ -29,7 +29,7 @@ class LoginForm(forms.Form):
         widget=forms.PasswordInput(
             attrs={
                 "autocomplete": "current-password",
-                "class": "input w-full",
+                "class": "input w-full pr-10",
             }
         ),
     )

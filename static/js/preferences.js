@@ -125,18 +125,6 @@
   }
 
   document.addEventListener("click", function (event) {
-    var btn = event.target.closest("[data-password-toggle]");
-    if (!btn) {
-      return;
-    }
-    var targetId = btn.getAttribute("data-password-toggle");
-    var input = targetId ? document.getElementById(targetId) : null;
-    if (input) {
-      input.type = input.type === "password" ? "text" : "password";
-    }
-  });
-
-  document.addEventListener("click", function (event) {
     if (event.target.closest("[data-signature-modal-close]")) {
       var modal = document.getElementById("signature-modal");
       if (modal) {
