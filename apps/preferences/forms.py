@@ -163,7 +163,7 @@ class ChangePasswordForm(forms.Form):
         label=_("Current password"),
         widget=forms.PasswordInput(
             attrs={
-                "class": "input w-full",
+                "class": "input w-full pr-10",
                 "autocomplete": "current-password",
                 "placeholder": "••••••••••••",
             }
@@ -173,7 +173,7 @@ class ChangePasswordForm(forms.Form):
         label=_("New password"),
         widget=forms.PasswordInput(
             attrs={
-                "class": "input w-full",
+                "class": "input w-full pr-10",
                 "autocomplete": "new-password",
                 "minlength": PASSWORD_MIN_LENGTH,
                 "placeholder": "••••••••••••",
@@ -186,7 +186,7 @@ class ChangePasswordForm(forms.Form):
         label=_("Confirm new password"),
         widget=forms.PasswordInput(
             attrs={
-                "class": "input w-full",
+                "class": "input w-full pr-10",
                 "autocomplete": "new-password",
                 "minlength": PASSWORD_MIN_LENGTH,
                 "placeholder": "••••••••••••",

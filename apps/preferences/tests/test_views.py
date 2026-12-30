@@ -386,3 +386,21 @@ def test_settings_renders_section_dropdown_and_switches_section(
     content = resp_pass.content.decode("utf-8")
     assert 'id="settings-section-selector"' in content
     assert 'value="password" selected' in content
+
+
+def test_password_form_renders_accessible_visibility_toggles(
+    logged_in_client: Client,
+    preference: MailPreference,
+) -> None:
+    response: Any = logged_in_client.get(reverse("preferences:index"))
+    assert response.status_code == 200
+    content = response.content.decode("utf-8")
+    for field_id in ("id_current_password", "id_new_password", "id_confirm_password"):
+        assert f'data-password-toggle="{field_id}"' in content
+        assert f'aria-controls="{field_id}"' in content
+    assert 'aria-pressed="false"' in content
+    assert 'data-label-show="Show password"' in content
+    assert 'data-label-hide="Hide password"' in content
+    assert content.count('data-password-icon="show"') == 3
+    assert content.count('data-password-icon="hide"') == 3
+    assert "pr-10" in content

@@ -135,6 +135,7 @@
     {% endblock %}
     {% include "partials/_about_dialog.html" %}
     <script defer src="{% static 'js/dialog.js' %}"></script>
+    <script defer src="{% static 'js/password-toggle.js' %}"></script>
     {% if request.session.mail_email %}
       <div
         id="notification-poller"

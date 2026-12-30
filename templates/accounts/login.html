@@ -86,7 +86,7 @@
                 </svg>
                 <span>{{ form.password.label }}</span>
               </label>
-              {{ form.password }}
+              {% include "partials/_password_input.html" with field=form.password only %}
               {% if form.password.errors %}
                 <div class="mt-0.5 text-xs text-error" role="alert">{{ form.password.errors }}</div>
               {% endif %}

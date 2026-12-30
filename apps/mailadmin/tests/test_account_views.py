@@ -144,6 +144,20 @@ class TestAccountCreateView:
         assert response.status_code == 200
         assert "Create New Mail Account" in response.content.decode("utf-8")
 
+    def test_create_form_renders_password_visibility_toggles(self, admin_client: Client) -> None:
+        response: Any = admin_client.get(reverse("mailadmin:account_create"))
+        assert response.status_code == 200
+        content = response.content.decode("utf-8")
+        for field_id in ("id_password", "id_confirm_password"):
+            assert f'data-password-toggle="{field_id}"' in content
+            assert f'aria-controls="{field_id}"' in content
+        assert 'aria-pressed="false"' in content
+        assert 'data-label-show="Show password"' in content
+        assert 'data-label-hide="Hide password"' in content
+        assert content.count('data-password-icon="show"') == 2
+        assert content.count('data-password-icon="hide"') == 2
+        assert "pr-10" in content
+
     def test_create_account_success(self, admin_client: Client) -> None:
         payload = {
             "email": "newuser@example.com",

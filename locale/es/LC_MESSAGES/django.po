@@ -1060,8 +1060,11 @@ msgstr "Evita usar información personal como fechas de nacimiento, nombres o pa
 msgid "We recommend using a dedicated password manager to generate and store strong credentials."
 msgstr "Recomendamos usar un gestor de contraseñas dedicado para generar y almacenar credenciales seguras."
 
-msgid "Show/hide password"
-msgstr "Mostrar/ocultar contraseña"
+msgid "Show password"
+msgstr "Mostrar contraseña"
+
+msgid "Hide password"
+msgstr "Ocultar contraseña"
 
 msgid "Password strength"
 msgstr "Seguridad de la contraseña"
