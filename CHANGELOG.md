@@ -1,3 +1,15 @@
+## v1.1.0 (2026-12-30)
+
+### Feat
+
+- **common**: add accessible password visibility toggle to forms (#112)
+
+### Build
+
+- **deps**: bump sqlparse from 0.6.0 to 0.6.1 (#113)
+- **deps**: bump django-debug-toolbar from 8.0.0 to 9.0.0 (#110)
+- **deps**: bump redis, commitizen, and ruff (#111)
+
 ## v1.0.4 (2026-12-15)
 
 ### Fix
