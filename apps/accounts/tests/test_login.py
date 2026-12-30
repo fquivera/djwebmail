@@ -12,6 +12,7 @@ from django.core.cache import cache
 from django.http import HttpResponse
 from django.test import RequestFactory, override_settings
 from django.urls import reverse
+from django.utils import translation
 from django.views import View
 
 from apps.accounts.exceptions import ImapAuthError
@@ -21,6 +22,13 @@ from apps.accounts.services.credentials import CredentialStore
 from apps.preferences.models import MailPreference
 
 pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture(autouse=True)
+def reset_translation():
+    translation.deactivate()
+    yield
+    translation.deactivate()
 
 
 @pytest.fixture(autouse=True)
