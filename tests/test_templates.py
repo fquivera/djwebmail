@@ -49,3 +49,24 @@ def test_base_template_renders_footer_and_about_dialog(client: Client) -> None:
     assert "sticky" in content
     assert "top-0" in content
     assert "bottom-0" in content
+
+
+def test_base_template_loads_password_toggle_script(client: Client) -> None:
+    response: Any = client.get(reverse("home"))
+
+    assert response.status_code == 200
+    assert b"js/password-toggle.js" in response.content
+
+
+def test_password_toggle_script_implements_accessible_contract() -> None:
+    script = (settings.BASE_DIR / "static" / "js" / "password-toggle.js").read_text(
+        encoding="utf-8"
+    )
+    assert "[data-password-toggle]" in script
+    assert "aria-pressed" in script
+    assert "data-label-show" in script
+    assert "data-label-hide" in script
+    assert 'data-password-icon="show"' in script
+    assert 'data-password-icon="hide"' in script
+    assert '"submit"' in script
+    assert '"htmx:beforeRequest"' in script

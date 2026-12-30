@@ -212,7 +212,7 @@ class MailboxCreateForm(forms.Form):
         label=_("Password"),
         widget=forms.PasswordInput(
             attrs={
-                "class": "input w-full",
+                "class": "input w-full pr-10",
                 "placeholder": "••••••••••••",
                 "autocomplete": "new-password",
             }
@@ -222,7 +222,7 @@ class MailboxCreateForm(forms.Form):
         label=_("Confirm password"),
         widget=forms.PasswordInput(
             attrs={
-                "class": "input w-full",
+                "class": "input w-full pr-10",
                 "placeholder": "••••••••••••",
                 "autocomplete": "new-password",
             }
@@ -303,7 +303,7 @@ class MailboxEditForm(forms.Form):
         required=False,
         widget=forms.PasswordInput(
             attrs={
-                "class": "input w-full",
+                "class": "input w-full pr-10",
                 "placeholder": _("Leave blank to keep unchanged"),
                 "autocomplete": "new-password",
             }
@@ -314,7 +314,7 @@ class MailboxEditForm(forms.Form):
         required=False,
         widget=forms.PasswordInput(
             attrs={
-                "class": "input w-full",
+                "class": "input w-full pr-10",
                 "placeholder": _("Leave blank to keep unchanged"),
                 "autocomplete": "new-password",
             }

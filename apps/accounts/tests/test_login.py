@@ -12,6 +12,7 @@ from django.core.cache import cache
 from django.http import HttpResponse
 from django.test import RequestFactory, override_settings
 from django.urls import reverse
+from django.utils import translation
 from django.views import View
 
 from apps.accounts.exceptions import ImapAuthError
@@ -21,6 +22,13 @@ from apps.accounts.services.credentials import CredentialStore
 from apps.preferences.models import MailPreference
 
 pytestmark = pytest.mark.django_db
+
+
+@pytest.fixture(autouse=True)
+def reset_translation():
+    translation.deactivate()
+    yield
+    translation.deactivate()
 
 
 @pytest.fixture(autouse=True)
@@ -269,3 +277,25 @@ def test_login_page_renders_corporate_identity(client: Any) -> None:
     assert "Portal de Correo Residencial" in content
     assert "soporte@bellavista.test" in content
     assert "https://bellavista.test/terminos" in content
+
+
+def test_login_page_renders_password_visibility_toggle(client: Any) -> None:
+    response = client.get(reverse("accounts:login"))
+    assert response.status_code == 200
+    content = response.content.decode("utf-8")
+    assert 'data-password-toggle="id_password"' in content
+    assert 'aria-controls="id_password"' in content
+    assert 'aria-pressed="false"' in content
+    assert 'data-label-show="Show password"' in content
+    assert 'data-label-hide="Hide password"' in content
+    assert 'data-password-icon="show"' in content
+    assert 'data-password-icon="hide"' in content
+    assert "pr-10" in content
+
+
+def test_login_password_toggle_labels_are_translated(client: Any) -> None:
+    response = client.get(reverse("accounts:login"), HTTP_ACCEPT_LANGUAGE="es")
+    assert response.status_code == 200
+    content = response.content.decode("utf-8")
+    assert 'data-label-show="Mostrar contraseña"' in content
+    assert 'data-label-hide="Ocultar contraseña"' in content
