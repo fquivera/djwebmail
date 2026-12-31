@@ -230,7 +230,9 @@ class ManagedMailbox(models.Model):
             null=True,
             blank=True,
             verbose_name=_("Storage quota (bytes)"),
-            help_text=str(_("Storage space limit in bytes. Leave empty for unlimited quota.")),
+            help_text=_(  # pyright: ignore[reportArgumentType]
+                "Storage space limit in bytes. Leave empty for unlimited quota."
+            ),
         ),
     )
     is_active = cast(
@@ -238,11 +240,8 @@ class ManagedMailbox(models.Model):
         models.BooleanField(
             default=True,  # pyright: ignore[reportArgumentType]
             verbose_name=_("Active"),
-            help_text=str(
-                _(
-                    "Designates whether this mailbox is allowed to "
-                    "authenticate and receive messages."
-                )
+            help_text=_(  # pyright: ignore[reportArgumentType]
+                "Designates whether this mailbox is allowed to authenticate and receive messages."
             ),
         ),
     )
@@ -325,7 +324,9 @@ class ManagedAlias(models.Model):
         models.BooleanField(
             default=True,  # pyright: ignore[reportArgumentType]
             verbose_name=_("Active"),
-            help_text=str(_("Designates whether this alias forwards incoming messages.")),
+            help_text=_(  # pyright: ignore[reportArgumentType]
+                "Designates whether this alias forwards incoming messages."
+            ),
         ),
     )
     created_at = cast(
