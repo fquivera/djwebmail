@@ -7,8 +7,9 @@ from typing import Any, cast
 import pytest
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.utils.functional import Promise
 
-from apps.mailadmin.models import CorporateIdentity
+from apps.mailadmin.models import CorporateIdentity, ManagedAlias, ManagedMailbox
 
 pytestmark = pytest.mark.django_db
 
@@ -76,3 +77,17 @@ def test_corporate_identity_effective_urls() -> None:
     cast(Any, identity).logo_dark_file = dummy_file
     identity.save()
     assert identity.effective_logo_dark_url.startswith("/media/branding/")
+
+
+def test_mailadmin_model_help_texts_stay_lazy() -> None:
+    fields = [
+        cast(Any, ManagedMailbox)._meta.get_field("quota_bytes"),
+        cast(Any, ManagedMailbox)._meta.get_field("is_active"),
+        cast(Any, ManagedAlias)._meta.get_field("is_active"),
+    ]
+    for field in fields:
+        help_text = getattr(field, "help_text", None)
+        assert isinstance(help_text, Promise), (
+            f"{field.model.__name__}.{field.name}.help_text must stay lazy, "
+            f"got {type(help_text).__name__}"
+        )
